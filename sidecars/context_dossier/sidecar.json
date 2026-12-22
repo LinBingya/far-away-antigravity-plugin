@@ -1,0 +1,21 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "上下文档案 · Context Dossier",
+  "description": "实时查看当前对话窗口的上下文 Token、缓存命中率、轮次增长趋势与上下文具体组成内容（《海沙风云》贝让档案风格）。",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "上下文档案",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "上下文档案"
+      }
+    ]
+  }
+}

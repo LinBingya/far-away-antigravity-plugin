@@ -1,0 +1,6 @@
+{
+  "name": "far-away-context-dossier",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Far Away live context token, cache hit, and composition inspector sidecar"
+}

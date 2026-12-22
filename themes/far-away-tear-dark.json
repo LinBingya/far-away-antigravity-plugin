@@ -1,0 +1,62 @@
+{
+  "id": "far-away-tear-dark",
+  "label": "海沙风云 · 科尔赛斯之泪",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0A1324",
+    "foreground": "#EEF2F7",
+    "primary": "#47A8FF",
+    "primaryForeground": "#071020",
+    "codeForeground": "#7CD8FF",
+    "sidebar": "#070E1C",
+    "card": "#111E36",
+    "homeGlow": "#2E8FFF3D",
+    "border": "#E0A8423B",
+    "cardBorder": "#47A8FF38",
+    "link": "#6AC6FF",
+    "success": "#74CCA0",
+    "warning": "#F2C05E",
+    "error": "#F07075",
+    "sidebarStrong": "#050A14",
+    "cardStrong": "#162745",
+    "borderStrong": "#E6B34C6B",
+    "cardBorderStrong": "#5CC0FF66"
+  },
+  "syntax": {
+    "comment": "#889BB8",
+    "punctuation": "#A8B8D0",
+    "property": "#E8BF78",
+    "deleted": "#F07075",
+    "inserted": "#74CCA0",
+    "tag": "#EE787D",
+    "constant": "#E8A67D",
+    "number": "#F0AA6B",
+    "string": "#82D4A8",
+    "attrName": "#ECC06E",
+    "builtin": "#6CCBFF",
+    "operator": "#7AD8E6",
+    "variable": "#EEF2F7",
+    "attrValue": "#82D4A8",
+    "keyword": "#F07A80",
+    "function": "#F5CA6E",
+    "className": "#8CD6FF",
+    "regex": "#D894DC"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark-tear.webp",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chat": {
+      "src": "assets/chat-dark-rose.webp",
+      "rendering": "auto",
+      "opacity": 0.44
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.88
+    }
+  }
+}

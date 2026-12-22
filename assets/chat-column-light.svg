@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <linearGradient id="dossierWash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EDE1CE" stop-opacity="0.50"/>
+      <stop offset="5%" stop-color="#FBF6EE" stop-opacity="0.36"/>
+      <stop offset="95%" stop-color="#FBF6EE" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#EDE1CE" stop-opacity="0.50"/>
+    </linearGradient>
+    <linearGradient id="outerBronzeRail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8C673E" stop-opacity="0.52"/>
+      <stop offset="18%" stop-color="#9E7E58" stop-opacity="0.24"/>
+      <stop offset="82%" stop-color="#9E7E58" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#8C673E" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="innerBronzeRail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B88C52" stop-opacity="0.38"/>
+      <stop offset="18%" stop-color="#B88C52" stop-opacity="0.12"/>
+      <stop offset="82%" stop-color="#B88C52" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#B88C52" stop-opacity="0.38"/>
+    </linearGradient>
+    <pattern id="binderHoles" x="9" y="38" width="20" height="58" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="29" r="3.1" fill="#C9B7A0" opacity="0.30"/>
+      <circle cx="6" cy="29" r="3.1" fill="none" stroke="#9E8464" stroke-width="0.65" opacity="0.28"/>
+    </pattern>
+    <!-- Pure, restrained archival sepia-bronze filigree corner (zero gems) -->
+    <g id="parchmentCorner">
+      <path d="M2,64 L2,2 L64,2" fill="none" stroke="#8A643B" stroke-width="1.45" opacity="0.52"/>
+      <path d="M6,48 L6,6 L48,6" fill="none" stroke="#B0864F" stroke-width="0.85" opacity="0.46"/>
+      <path d="M6,38 C14,34 18,25 14,18 C11,13 18,10 24,14 C31,19 37,14 42,6" fill="none" stroke="#8A643B" stroke-width="1.05" stroke-linecap="round" opacity="0.48"/>
+      <path d="M6,24 C12,24 16,20 18,14 C22,18 28,16 32,6" fill="none" stroke="#B0864F" stroke-width="0.85" stroke-linecap="round" opacity="0.44"/>
+      <path d="M17,28 C22,25 26,21 28,16" fill="none" stroke="#8A643B" stroke-width="0.8" stroke-linecap="round" opacity="0.40"/>
+    </g>
+  </defs>
+
+  <!-- Crisp archival dossier sheet tint -->
+  <rect x="0" y="0" width="100%" height="100%" fill="url(#dossierWash)"/>
+
+  <!-- Left Double Bronze Archival Rail + Subtle Binder Punch Holes -->
+  <rect x="1" y="0" width="1.5" height="100%" fill="url(#outerBronzeRail)"/>
+  <rect x="5" y="0" width="0.9" height="100%" fill="url(#innerBronzeRail)"/>
+  <rect x="9" y="56" width="16" height="100%" fill="url(#binderHoles)"/>
+
+  <!-- Right Double Bronze Archival Rail (1:1 pinned, zero stretch) -->
+  <svg x="100%" y="0" width="1" height="100%" overflow="visible">
+    <rect x="-2.5" y="0" width="1.5" height="100%" fill="url(#outerBronzeRail)"/>
+    <rect x="-5.9" y="0" width="0.9" height="100%" fill="url(#innerBronzeRail)"/>
+  </svg>
+
+  <!-- Four 1:1 Unstretched Archival Bronze Filigree Corners -->
+  <svg x="0" y="0" width="70" height="70" overflow="visible">
+    <use href="#parchmentCorner"/>
+  </svg>
+  <svg x="100%" y="0" width="1" height="1" overflow="visible">
+    <g transform="scale(-1,1)"><use href="#parchmentCorner"/></g>
+  </svg>
+  <svg x="0" y="100%" width="1" height="1" overflow="visible">
+    <g transform="scale(1,-1)"><use href="#parchmentCorner"/></g>
+  </svg>
+  <svg x="100%" y="100%" width="1" height="1" overflow="visible">
+    <g transform="scale(-1,-1)"><use href="#parchmentCorner"/></g>
+  </svg>
+</svg>

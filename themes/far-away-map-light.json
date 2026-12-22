@@ -1,0 +1,62 @@
+{
+  "id": "far-away-map-light",
+  "label": "海沙风云 · 贝让海图",
+  "mode": "light",
+  "seeds": {
+    "background": "#F2E9D7",
+    "foreground": "#261510",
+    "primary": "#1B408A",
+    "primaryForeground": "#FBF5E9",
+    "codeForeground": "#1355A8",
+    "sidebar": "#E7DAC3",
+    "card": "#FAF4E8",
+    "homeGlow": "#1E7AB533",
+    "border": "#9E6D2F4C",
+    "cardBorder": "#1B408A38",
+    "link": "#1453AA",
+    "success": "#26683A",
+    "warning": "#98530C",
+    "error": "#A32629",
+    "sidebarStrong": "#DCCEB4",
+    "cardStrong": "#FFFBF1",
+    "borderStrong": "#82552078",
+    "cardBorderStrong": "#1B408A66"
+  },
+  "syntax": {
+    "comment": "#725E4E",
+    "punctuation": "#66503F",
+    "property": "#622E38",
+    "deleted": "#A32629",
+    "inserted": "#26683A",
+    "tag": "#A32629",
+    "constant": "#7B2E4B",
+    "number": "#9E4E10",
+    "string": "#246537",
+    "attrName": "#864B11",
+    "builtin": "#1355A8",
+    "operator": "#13637E",
+    "variable": "#261510",
+    "attrValue": "#246537",
+    "keyword": "#A32629",
+    "function": "#1B408A",
+    "className": "#7E4B12",
+    "regex": "#732D62"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light-map-rose.webp",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chat": {
+      "src": "assets/chat-light-rose.webp",
+      "rendering": "auto",
+      "opacity": 0.72
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-light.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

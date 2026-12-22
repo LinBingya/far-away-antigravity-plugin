@@ -1,0 +1,18 @@
+{
+  "name": "far-away",
+  "displayName": "海沙风云 · Far Away",
+  "version": "1.0.0",
+  "description": "《海沙风云》(Far Away) 贝让港复古装饰艺术双模式主题包（5套原创深浅预设与壁纸）及右侧边栏实时上下文档案监控面板（Token、缓存命中率与上下文组成明细）。",
+  "author": {
+    "name": "LinBingya",
+    "url": "https://github.com/LinBingya"
+  },
+  "homepage": "https://github.com/LinBingya/far-away-antigravity-plugin",
+  "repository": "https://github.com/LinBingya/far-away-antigravity-plugin",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开右侧边栏的上下文档案，查看当前窗口的 Token 与缓存命中情况",
+    "分析当前对话上下文中占用 Token 最高的组成内容，并给出精简建议",
+    "帮我切换或微调海沙风云深色/浅色主题配色与壁纸"
+  ]
+}

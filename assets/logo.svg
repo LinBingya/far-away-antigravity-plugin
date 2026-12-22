@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="brassGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAE08E"/>
+      <stop offset="48%" stop-color="#D79734"/>
+      <stop offset="100%" stop-color="#8A4D1E"/>
+    </linearGradient>
+    <linearGradient id="velvetBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221214"/>
+      <stop offset="52%" stop-color="#12101A"/>
+      <stop offset="100%" stop-color="#0A1426"/>
+    </linearGradient>
+    <!-- Authentic "Tear of Colseth" elongated hexagonal sapphire crystal facets -->
+    <linearGradient id="sapphireMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8CE8FF"/>
+      <stop offset="35%" stop-color="#2586F5"/>
+      <stop offset="72%" stop-color="#0C45B8"/>
+      <stop offset="100%" stop-color="#062266"/>
+    </linearGradient>
+    <linearGradient id="sapphireBright" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCF8FF"/>
+      <stop offset="55%" stop-color="#56C4FF"/>
+      <stop offset="100%" stop-color="#196DE0"/>
+    </linearGradient>
+    <linearGradient id="petalRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DF2B35"/>
+      <stop offset="68%" stop-color="#A3141E"/>
+      <stop offset="100%" stop-color="#650B11"/>
+    </linearGradient>
+    <linearGradient id="sandWind" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FAE08E" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#F2C768" stop-opacity="0.92"/>
+      <stop offset="72%" stop-color="#D79734" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#FAE08E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 10% safe margin baked in: octagon spans 26..230 -->
+  <polygon points="84,28 172,28 228,84 228,172 172,228 84,228 28,172 28,84"
+           fill="url(#velvetBg)" stroke="url(#brassGold)" stroke-width="5.5"/>
+  <polygon points="88,36 168,36 220,88 220,168 168,220 88,220 36,168 36,88"
+           fill="none" stroke="#5CC8F0" stroke-width="1.6" opacity="0.86"/>
+  <polygon points="92,43 164,43 213,92 213,164 164,213 92,213 43,164 43,92"
+           fill="none" stroke="#C88133" stroke-width="1.2" opacity="0.68"/>
+
+  <!-- Subtle gold chain arc draping from top bail -->
+  <path d="M54,96 Q90,50 128,74 Q166,50 202,96" fill="none" stroke="url(#brassGold)" stroke-width="2.6" stroke-dasharray="5 3.5" stroke-linecap="round" opacity="0.82"/>
+
+  <!-- Sweeping desert-gold wind ribbon behind pendant -->
+  <path d="M50,158 Q112,174 164,132 T210,104" fill="none" stroke="url(#sandWind)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M58,170 Q122,180 174,144 T206,122" fill="none" stroke="url(#sandWind)" stroke-width="1.5" stroke-linecap="round" opacity="0.78"/>
+
+  <!-- Centerpiece: Authentic "Tear of Colseth" (科尔赛斯之泪) Elongated Hexagonal Sapphire Pendant -->
+  <g transform="translate(128, 134) rotate(10)">
+    <!-- Soft sapphire crystal aura -->
+    <ellipse cx="0" cy="4" rx="34" ry="52" fill="#2B94FF" opacity="0.18"/>
+    <!-- Gold bail loop & stepped collar cap -->
+    <ellipse cx="0" cy="-64" rx="7" ry="10" fill="none" stroke="url(#brassGold)" stroke-width="4"/>
+    <polygon points="-10,-54 10,-54 12,-46 -12,-46" fill="url(#brassGold)" stroke="#4C260B" stroke-width="1.2"/>
+    <!-- Main elongated hexagonal sapphire crystal body -->
+    <polygon points="0,-48 26,-24 26,28 0,56 -26,28 -26,-24" fill="url(#sapphireMain)" stroke="#081C4D" stroke-width="2"/>
+    <!-- Left-upper luminous bright facet -->
+    <polygon points="0,-48 0,-18 -13,-12 -26,-24" fill="url(#sapphireBright)" opacity="0.92"/>
+    <!-- Center specular mirror table facet -->
+    <polygon points="-13,-12 12,-16 14,18 -12,22" fill="#46B8FF" opacity="0.72"/>
+    <polygon points="-13,-12 12,-16 4,2 -13,6" fill="#D4F6FF" opacity="0.75"/>
+    <!-- Right deep sapphire shadow facet -->
+    <polygon points="12,-16 26,-24 26,28 14,18" fill="#0B3B9E" opacity="0.88"/>
+    <!-- Bottom bevel facets -->
+    <polygon points="-12,22 14,18 0,56" fill="#176FE8" opacity="0.82"/>
+    <polygon points="-26,28 -12,22 0,56" fill="#082C7D" opacity="0.9"/>
+    <polygon points="14,18 26,28 0,56" fill="#051B54" opacity="0.92"/>
+    <!-- Crisp internal facet edge glints -->
+    <polyline points="-26,-24 -13,-12 12,-16 26,-24" fill="none" stroke="#C4F4FF" stroke-width="1.2" opacity="0.85"/>
+    <polyline points="-13,-12 -12,22 14,18 12,-16" fill="none" stroke="#9EEAFF" stroke-width="1" opacity="0.75"/>
+    <line x1="-12" y1="22" x2="0" y2="56" stroke="#8CE4FF" stroke-width="1" opacity="0.72"/>
+    <!-- 4 Iconic Antique-Gold Claw Prongs -->
+    <g fill="url(#brassGold)" stroke="#4A240A" stroke-width="1">
+      <path d="M-28,-27 C-22,-27 -17,-23 -18,-18 C-23,-17 -28,-21 -28,-27 Z"/>
+      <path d="M28,-27 C22,-27 17,-23 18,-18 C23,-17 28,-21 28,-27 Z"/>
+      <path d="M-28,31 C-22,31 -17,27 -18,22 C-23,21 -28,25 -28,31 Z"/>
+      <path d="M28,31 C22,31 17,27 18,22 C23,21 28,25 28,31 Z"/>
+    </g>
+  </g>
+
+  <!-- 3 Crisp Drifting Crimson Rose Petals -->
+  <g fill="url(#petalRed)" stroke="#3B0609" stroke-width="0.8">
+    <path d="M58,154 C68,144 83,148 78,159 C71,166 57,162 58,154 Z" transform="rotate(-18 68 154)"/>
+    <path d="M178,108 C187,100 199,105 193,115 C185,121 175,116 178,108 Z" transform="rotate(24 186 110)"/>
+    <path d="M166,180 C173,174 183,178 178,186 C172,190 164,186 166,180 Z" transform="rotate(-14 172 182)"/>
+  </g>
+
+  <!-- 4 Cardinal Sapphire-Cyan Diamond Rivets -->
+  <g fill="#5CC8F0" stroke="#FAE08E" stroke-width="1.1">
+    <polygon points="128,44 133,49 128,54 123,49"/>
+    <polygon points="128,202 133,207 128,212 123,207"/>
+    <polygon points="49,123 54,128 49,133 44,128"/>
+    <polygon points="207,123 212,128 207,133 202,128"/>
+  </g>
+</svg>

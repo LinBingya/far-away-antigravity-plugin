@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <linearGradient id="colWash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#25110E" stop-opacity="0.38"/>
+      <stop offset="7%" stop-color="#19100E" stop-opacity="0.14"/>
+      <stop offset="93%" stop-color="#19100E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#25110E" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="goldRail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EBC56B" stop-opacity="0.58"/>
+      <stop offset="16%" stop-color="#C88133" stop-opacity="0.26"/>
+      <stop offset="84%" stop-color="#C88133" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#EBC56B" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="innerGoldHair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D49542" stop-opacity="0.36"/>
+      <stop offset="18%" stop-color="#C88133" stop-opacity="0.10"/>
+      <stop offset="82%" stop-color="#C88133" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#D49542" stop-opacity="0.36"/>
+    </linearGradient>
+    <!-- Pure, restrained vintage antique-gold double-line botanical filigree corner (zero gems) -->
+    <g id="filigreeCorner">
+      <path d="M2,64 L2,2 L64,2" fill="none" stroke="#EBC56B" stroke-width="1.5" opacity="0.62"/>
+      <path d="M6,48 L6,6 L48,6" fill="none" stroke="#C88133" stroke-width="0.85" opacity="0.48"/>
+      <path d="M6,38 C14,34 18,25 14,18 C11,13 18,10 24,14 C31,19 37,14 42,6" fill="none" stroke="#EBC56B" stroke-width="1.1" stroke-linecap="round" opacity="0.60"/>
+      <path d="M6,24 C12,24 16,20 18,14 C22,18 28,16 32,6" fill="none" stroke="#D49542" stroke-width="0.9" stroke-linecap="round" opacity="0.52"/>
+      <path d="M17,28 C22,25 26,21 28,16" fill="none" stroke="#EBC56B" stroke-width="0.85" stroke-linecap="round" opacity="0.46"/>
+    </g>
+  </defs>
+
+  <!-- Soft reading-surface wash -->
+  <rect x="0" y="0" width="100%" height="100%" fill="url(#colWash)"/>
+
+  <!-- Left Double Antique-Gold Rails (1:1 pinned, zero stretch) -->
+  <rect x="1" y="0" width="1.5" height="100%" fill="url(#goldRail)"/>
+  <rect x="5" y="0" width="0.9" height="100%" fill="url(#innerGoldHair)"/>
+
+  <!-- Right Double Antique-Gold Rails (1:1 pinned, zero stretch) -->
+  <svg x="100%" y="0" width="1" height="100%" overflow="visible">
+    <rect x="-2.5" y="0" width="1.5" height="100%" fill="url(#goldRail)"/>
+    <rect x="-5.9" y="0" width="0.9" height="100%" fill="url(#innerGoldHair)"/>
+  </svg>
+
+  <!-- Four 1:1 Unstretched Restrained Antique-Gold Filigree Corners -->
+  <svg x="0" y="0" width="70" height="70" overflow="visible">
+    <use href="#filigreeCorner"/>
+  </svg>
+  <svg x="100%" y="0" width="1" height="1" overflow="visible">
+    <g transform="scale(-1,1)"><use href="#filigreeCorner"/></g>
+  </svg>
+  <svg x="0" y="100%" width="1" height="1" overflow="visible">
+    <g transform="scale(1,-1)"><use href="#filigreeCorner"/></g>
+  </svg>
+  <svg x="100%" y="100%" width="1" height="1" overflow="visible">
+    <g transform="scale(-1,-1)"><use href="#filigreeCorner"/></g>
+  </svg>
+</svg>

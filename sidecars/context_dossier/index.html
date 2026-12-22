@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; connect-src 'self' http://127.0.0.1:* http://localhost:*; frame-src 'none'; child-src 'none'">
+  <title>贝让 · 上下文档案</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="dossier-shell" id="app">
+    <!-- Refined painterly rose backdrop (styled in styles.css) -->
+    <div class="dossier-rose-bg" aria-hidden="true"></div>
+
+    <!-- Soft Editorial Literary Header (no heavy HUD bars or fake barcodes) -->
+    <header class="folio-header">
+      <div class="header-main-row">
+        <div class="brand">
+          <svg class="brand-emblem" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <!-- Signature Far Away 2x2 Bedjan Four-Diamond Lozenge Emblem -->
+            <polygon points="12,2.5 16.2,6.7 12,10.9 7.8,6.7" class="emb-gold"/>
+            <polygon points="6.7,7.8 10.9,12 6.7,16.2 2.5,12" class="emb-bronze"/>
+            <polygon points="17.3,7.8 21.5,12 17.3,16.2 13.1,12" class="emb-accent"/>
+            <polygon points="12,13.1 16.2,17.3 12,21.5 7.8,17.3" class="emb-rose"/>
+          </svg>
+          <div class="brand-text">
+            <div class="brand-title-line">
+              <h1 class="brand-title">上下文档案</h1>
+              <span id="live-pill" class="live-status" role="status" title="每 1.8 秒自动同步当前窗口上下文">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="live-label">连接中</span>
+              </span>
+            </div>
+            <div class="brand-meta-line">
+              <span class="model-name" id="model-chip" title="当前使用模型">—</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span class="serial-soft" id="serial-code">----</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="btn-refresh" class="ghost-icon-btn" title="立即刷新" aria-label="立即刷新">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.62"/>
+              <path d="M13.5 2.5v2.75h-2.75"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-scheme" class="ghost-icon-btn" title="切换档案配色（跟随宿主 / 暗夜 / 羊皮纸）" aria-label="切换配色">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5"/>
+              <path d="M8 2.5a5.5 5.5 0 0 0 0 11z" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Window / Subagent Selector Row -->
+      <div class="window-bar">
+        <div class="select-wrap">
+          <select id="conv-select" class="conv-select" aria-label="切换监控的对话窗口" title="切换要检查的对话或子代理窗口">
+            <option value="">当前对话窗口</option>
+          </select>
+        </div>
+        <button type="button" id="btn-back-current" class="soft-pill-btn hidden" title="回到本右侧栏所属的当前对话窗口">返回当前窗</button>
+        <button type="button" id="btn-subagents-toggle" class="soft-pill-btn subtle hidden" aria-expanded="false" title="查看本次会话调用的子代理档案">
+          <span id="subagents-toggle-label">子代理 0</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Subagents Drawer (never blocks the screen with a giant tag wall!) -->
+      <div id="subagents-drawer" class="subagents-drawer hidden" aria-label="关联子代理列表">
+        <div id="subagents-list" class="subagents-list"></div>
+      </div>
+
+      <div class="gilded-flourish-rule" aria-hidden="true"></div>
+    </header>
+
+    <!-- Loading / Empty States -->
+    <section id="state-loading" class="state-card" aria-live="polite">
+      <div class="soft-spinner" aria-hidden="true"></div>
+      <p class="state-title">正在调阅上下文档案…</p>
+      <p class="state-desc">正在读取当前对话窗口的实时 Token 与缓存记录</p>
+    </section>
+
+    <section id="state-empty" class="state-card hidden" aria-live="polite">
+      <p class="state-title" id="empty-title">当前窗口暂无上下文记录</p>
+      <p class="state-desc" id="empty-desc">发送第一条消息后，此处将自动呈现上下文 Token 占用、缓存命中率与具体组成明细。</p>
+    </section>
+
+    <!-- Main Editorial Dashboard -->
+    <main id="dashboard" class="dashboard hidden">
+      <!-- Unified Open-Folio Summary Sheet -->
+      <section class="folio-sheet hero-sheet" aria-label="核心上下文与缓存指标">
+        <div class="hero-grid">
+          <!-- Left: Context Window -->
+          <div class="hero-pane">
+            <div class="pane-head">
+              <span class="pane-label">上下文窗口</span>
+              <span class="pane-pct" id="ctx-pct-badge">0.0%</span>
+            </div>
+            <div class="hero-figure-row">
+              <span class="hero-figure" id="ctx-tokens">0</span>
+              <span class="hero-denom" id="ctx-limit">/ 1M</span>
+            </div>
+            <div class="soft-meter-track" id="ctx-meter-track" title="当前上下文窗口占用与类别构成">
+              <div class="soft-meter-fill" id="ctx-meter-segments"></div>
+            </div>
+            <div class="hero-caption-line">
+              <span id="ctx-delta" class="caption-accent">+0 本轮</span>
+              <span id="ctx-pending" class="caption-muted hidden">· 待发 +~0</span>
+              <span id="ctx-compact" class="caption-warn hidden">· 已压缩 0 次</span>
+            </div>
+          </div>
+
+          <div class="hero-divider" aria-hidden="true"></div>
+
+          <!-- Right: Cache Efficiency -->
+          <div class="hero-pane cache-pane">
+            <div class="pane-head">
+              <span class="pane-label">缓存命中</span>
+              <span class="pane-note" id="cache-grade">预热</span>
+            </div>
+            <div class="cache-body">
+              <div class="ring-wrap" title="最近一次模型调用的 Prompt Cache 命中率">
+                <svg class="ring-svg" viewBox="0 0 76 76" width="68" height="68" aria-hidden="true">
+                  <circle class="ring-track" cx="38" cy="38" r="30"/>
+                  <circle class="ring-progress" id="cache-ring" cx="38" cy="38" r="30" stroke-dasharray="188.50" stroke-dashoffset="188.50"/>
+                </svg>
+                <div class="ring-center">
+                  <span class="ring-pct" id="cache-hit-pct">0%</span>
+                </div>
+              </div>
+              <dl class="cache-kv">
+                <div class="kv-row">
+                  <dt>本轮复用</dt>
+                  <dd class="val-accent" id="cache-read-val">0</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>本轮新入</dt>
+                  <dd class="val-gold" id="uncached-val">0</dd>
+                </div>
+                <div class="kv-row">
+                  <dt>累计命中</dt>
+                  <dd id="cum-cache-val">0%</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiet Inline Footnote Metrics (replaces stiff 4-box grid) -->
+        <div class="folio-footnote" aria-label="会话统计">
+          <span>本轮输出 <strong id="stat-last-out">0</strong></span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>累计输出 <strong id="stat-total-out">0</strong></span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span><strong id="stat-turns">0</strong> 轮</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span><strong id="stat-items">0</strong> 条目</span>
+        </div>
+      </section>
+
+      <!-- Clean Literary Underline Tabs -->
+      <nav class="editorial-tabs" role="tablist" aria-label="档案视图切换">
+        <button type="button" role="tab" class="ed-tab active" data-tab="overview" aria-selected="true">
+          <span>构成总览</span>
+        </button>
+        <button type="button" role="tab" class="ed-tab" data-tab="ledger" aria-selected="false">
+          <span>具体内容</span>
+          <span class="ed-count" id="tab-badge-items">0</span>
+        </button>
+        <button type="button" role="tab" class="ed-tab" data-tab="timeline" aria-selected="false">
+          <span>缓存趋势</span>
+          <span class="ed-count" id="tab-badge-turns">0</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: Composition Overview -->
+      <section id="panel-overview" class="tab-panel active" role="tabpanel">
+        <div class="folio-sheet">
+          <div class="section-head">
+            <h2 class="section-title">上下文构成比例</h2>
+            <span class="section-hint">点击任意分类筛选明细</span>
+          </div>
+          <div class="soft-ribbon" id="comp-ribbon" role="img" aria-label="上下文构成比例条"></div>
+          <div class="cat-list" id="cat-list"></div>
+        </div>
+
+        <div class="folio-sheet">
+          <div class="section-head">
+            <h2 class="section-title">高占用条目</h2>
+            <button type="button" class="text-link-btn" id="btn-view-all-ledger">全部明细 →</button>
+          </div>
+          <div class="entry-list" id="heavy-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Full Context Composition Ledger -->
+      <section id="panel-ledger" class="tab-panel" role="tabpanel">
+        <div class="folio-sheet ledger-toolbar">
+          <div class="search-row">
+            <label class="soft-search">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.5"/>
+                <path d="M10.5 10.5L14 14"/>
+              </svg>
+              <input type="search" id="ledger-search" placeholder="搜索文件名、命令、工具或正文片段…" autocomplete="off">
+            </label>
+            <button type="button" id="btn-sort" class="soft-pill-btn" title="切换排序方式">按大小 ↓</button>
+          </div>
+
+          <div class="cat-pills" id="ledger-cat-pills"></div>
+
+          <div class="cache-filter-row">
+            <button type="button" class="cache-pill active" data-cache="all">全部</button>
+            <button type="button" class="cache-pill" data-cache="cached">已缓存</button>
+            <button type="button" class="cache-pill" data-cache="uncached">本轮新增</button>
+            <button type="button" class="cache-pill" data-cache="pending">待发送</button>
+            <span class="filter-summary" id="ledger-count-label"></span>
+          </div>
+        </div>
+
+        <div class="folio-sheet list-sheet">
+          <div class="entry-list" id="ledger-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Turn-by-Turn Cache & Context Growth Timeline -->
+      <section id="panel-timeline" class="tab-panel" role="tabpanel">
+        <div class="folio-sheet">
+          <div class="section-head">
+            <h2 class="section-title">上下文增长与缓存复用</h2>
+            <div class="chart-legend">
+              <span class="leg"><i class="sw cached"></i>缓存</span>
+              <span class="leg"><i class="sw uncached"></i>新入</span>
+              <span class="leg"><i class="sw rate"></i>命中率</span>
+            </div>
+          </div>
+          <div class="chart-box" id="chart-box">
+            <svg id="timeline-svg" class="timeline-svg" viewBox="0 0 420 168" preserveAspectRatio="none"></svg>
+            <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+          </div>
+        </div>
+
+        <div class="folio-sheet">
+          <div class="section-head">
+            <h2 class="section-title">逐轮调用记录</h2>
+            <span class="section-hint" id="timeline-total-note"></span>
+          </div>
+          <div class="turns-table-wrap">
+            <table class="turns-table">
+              <thead>
+                <tr>
+                  <th>轮次</th>
+                  <th>上下文</th>
+                  <th>缓存命中</th>
+                  <th>新输入</th>
+                  <th>输出</th>
+                </tr>
+              </thead>
+              <tbody id="turns-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="dossier-footer">
+        <span id="footer-source">transcript_full.jsonl</span>
+        <span id="footer-updated">—</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
